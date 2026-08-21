@@ -1,7 +1,38 @@
 #ifndef DynamicArray_H
 
 #define DynamicArray_H
+/*
 
+EXAMPLE CODE
+
+
+DynamicArray intArr;
+
+int main()
+{
+	DYNAMICARR_InitDynamicArray(5, sizeof(int), "integers", &intArr);
+
+	for(int i = 0; i < intArr.CurrentSize; i++)
+	{
+		*(int*)DYNAMICARR_GetPtrAtIndex(i, &intArr) = i;
+	}
+
+	for(int i = 0; i < intArr.CurrentSize; i++)
+	{
+		printf("number: %d \n", *(int*)DYNAMICARR_GetPtrAtIndex(i, &intArr));
+
+	}
+	DYNAMICARR_DestructArray(&intArr);
+	getchar();
+
+
+
+
+	return 5;
+}
+
+
+   */
 #include <stdint.h>
 #include <string.h>
 #include <stdlib.h>
@@ -69,7 +100,7 @@ static inline void* DYNAMICARR_GetPtrAtIndex(const size_t index, DynamicArray* a
 	if(index < array->CurrentSize )
 	{
 
-	return &( ((uint8_t*)array->ArrayData) + (array->ObjectSize * index));//haha funny pointer magic
+	return ( ((uint8_t*)array->ArrayData) + (array->ObjectSize * index));//haha funny pointer magic
 	}
 	else
 	{
