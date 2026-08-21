@@ -52,8 +52,8 @@ const char* DataTypeIdentifier;//DataTypeIdentifier is purely so that you as a p
 static inline void DYNAMICARR_DestructArray(DynamicArray* obj) //required whenever a Dynamic Array goes out of scope
 {
 	free(obj->ArrayData);
+	obj->ArrayData = NULL;
 	obj->CurrentSize = 0;
-
 }
 
 static inline void DYNAMICARR_InitDynamicArray(const size_t StartingSize, const size_t SizePerObject, const char* DataName, DynamicArray* array  )
